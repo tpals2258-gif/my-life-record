@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="ko">
 <head>
@@ -7,423 +6,136 @@
 <meta name="theme-color" content="#f6f4ef">
 <title>My Life Record</title>
 <style>
-:root{--bg:#f6f4ef;--card:#fff;--ink:#292923;--muted:#85857b;--line:#e9e6de;--accent:#687b69}
+:root{--bg:#f6f4ef;--card:#fff;--ink:#292923;--muted:#85857b;--line:#e9e6de;--accent:#687b69;--red:#a34c42;--blue:#536d91}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
-header{padding:27px 20px 17px;max-width:850px;margin:auto}
+header{padding:27px 20px 17px;max-width:950px;margin:auto}
 h1{font-size:25px;margin:0 0 5px;letter-spacing:-1px}
 .sub,.muted{color:var(--muted);font-size:13px;line-height:1.6}
-nav{display:flex;gap:7px;overflow:auto;padding:10px 16px;max-width:850px;margin:auto}
+nav{display:flex;gap:7px;overflow:auto;padding:10px 16px;max-width:950px;margin:auto}
 nav button{white-space:nowrap;border:1px solid var(--line);background:white;border-radius:20px;padding:10px 15px;color:var(--ink)}
 nav button.active{background:var(--accent);color:white;border-color:var(--accent)}
-main{max-width:850px;margin:auto;padding:8px 16px 50px}
-section{display:none}
-section.active{display:block}
+main{max-width:950px;margin:auto;padding:8px 16px 50px}
+section{display:none} section.active{display:block}
 .card{background:var(--card);border:1px solid var(--line);border-radius:15px;padding:18px;margin-bottom:13px}
-h2{font-size:18px;margin:0 0 14px}
-h3{font-size:14px;margin:0 0 10px}
+h2{font-size:18px;margin:0 0 14px} h3{font-size:14px;margin:0 0 10px}
 p{line-height:1.6}
 input,textarea,select{width:100%;padding:12px;border:1px solid var(--line);border-radius:9px;background:#fff;font:inherit;margin:5px 0 11px;color:var(--ink)}
-textarea{min-height:130px;resize:vertical}
-button{cursor:pointer;font:inherit}
+textarea{min-height:130px;resize:vertical} button{cursor:pointer;font:inherit}
 .action{background:var(--accent);color:white;border:0;border-radius:9px;padding:11px 15px}
 .secondary{background:#f1f0eb;color:var(--ink);border:1px solid var(--line);border-radius:9px;padding:10px 13px}
-.danger{color:#a34c42;background:#fff4f2;border:1px solid #f0d8d4;border-radius:8px;padding:8px 11px}
-.row{display:flex;gap:9px;align-items:center;flex-wrap:wrap}
-.row>*{flex:1}
-.stat{font-size:26px;font-weight:650;margin-top:5px}
-.item{border-top:1px solid var(--line);padding:12px 0}
-.item:first-child{border-top:0}
-label{font-size:13px;color:var(--muted)}
-.timer{font-size:34px;font-weight:650;text-align:center;padding:20px}
-.small{font-size:12px;color:var(--muted)}
-.wake-time{font-size:27px;font-weight:650;margin:8px 0}
-@media(min-width:600px){.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}}
+.danger{color:var(--red);background:#fff4f2;border:1px solid #f0d8d4;border-radius:8px;padding:8px 11px}
+.row{display:flex;gap:9px;align-items:center;flex-wrap:wrap}.row>*{flex:1;min-width:0}
+.stat{font-size:26px;font-weight:650;margin-top:5px}.item{border-top:1px solid var(--line);padding:12px 0}.item:first-child{border-top:0}
+label{font-size:13px;color:var(--muted)}.timer{font-size:34px;font-weight:650;text-align:center;padding:20px}.small{font-size:12px;color:var(--muted)}
+.wake-time{font-size:27px;font-weight:650;margin:8px 0}.dday{font-size:23px;font-weight:700;margin-top:7px;color:var(--accent)}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.stats .card{margin-bottom:13px;padding:14px}
+.calendar-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px}.calendar-head strong{font-size:18px}
+.calendar{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.cal-week,.cal-day{text-align:center;min-width:0}.cal-week{font-size:12px;color:var(--muted);padding:7px 0}
+.cal-day{background:#faf9f6;border:1px solid var(--line);border-radius:8px;min-height:92px;padding:6px 3px;cursor:pointer;text-align:left}
+.cal-day.empty{background:transparent;border:0;cursor:default}.cal-day.selected{border:2px solid var(--accent);padding:5px 2px}.cal-day.today{background:#f0f3ed}
+.cal-num{font-size:12px;font-weight:700;text-align:center;margin-bottom:5px}.cal-info{font-size:10px;line-height:1.45;overflow-wrap:anywhere;color:#555}.cal-net{font-size:10px;font-weight:700;margin-top:3px;overflow-wrap:anywhere}.positive{color:#39734a}.negative{color:#a34c42}
+.money-amount{font-weight:700}.pill{display:inline-block;padding:3px 7px;border-radius:20px;background:#f1f0eb;font-size:11px;color:var(--muted)}
+@media(max-width:520px){.stats{gap:5px}.stats .card{padding:11px 8px}.stats .stat{font-size:21px}.cal-day{min-height:82px;padding:5px 2px}.cal-info,.cal-net{font-size:9px}.cal-num{font-size:11px}}
 </style>
 </head>
 <body>
-<header>
-<h1>My Life Record</h1>
-<div class="sub">나의 생활과 공부를 기록하는 공간</div>
-</header>
-
+<header><h1>My Life Record</h1><div class="sub">나의 생활과 공부를 기록하는 공간</div></header>
 <nav>
-<button class="active" data-tab="home">오늘</button>
-<button data-tab="study">공부</button>
-<button data-tab="exercise">운동</button>
-<button data-tab="reading">독서</button>
-<button data-tab="diary">일기</button>
-<button data-tab="records">기록 보기</button>
-<button data-tab="settings">설정·백업</button>
+<button class="active" data-tab="home">오늘</button><button data-tab="study">공부</button><button data-tab="exercise">운동</button><button data-tab="reading">독서</button><button data-tab="diary">일기</button><button data-tab="calendar">캘린더</button><button data-tab="dday">디데이</button><button data-tab="money">돈관리</button><button data-tab="records">기록 보기</button><button data-tab="settings">설정·백업</button>
 </nav>
-
 <main>
 <section id="home" class="active">
-<div class="card">
-<label>오늘 날짜</label>
-<div class="stat" id="todayDate"></div>
-<p class="muted">기록을 남기지 못한 날이 있어도 괜찮아. 언제든 다시 시작하면 돼.</p>
-</div>
-
-<div class="card">
-<h2>기상 시간</h2>
-<div class="wake-time" id="wakeDisplay">아직 기록하지 않았어</div>
-<button class="action" id="wakeButton">기상 기록하기</button>
-<p class="small">버튼을 누른 순간의 시간이 오늘의 기상시간으로 저장돼.</p>
-</div>
-
-<div class="stats">
-<div class="card"><label>오늘 공부</label><div class="stat" id="homeStudy">0분</div></div>
-<div class="card"><label>오늘 운동</label><div class="stat" id="homeExercise">0분</div></div>
-<div class="card"><label>오늘 독서</label><div class="stat" id="homeReading">0분</div></div>
-</div>
+<div class="card"><label>오늘 날짜</label><div class="stat" id="todayDate"></div><div class="dday" id="homeDday">등록된 시험 일정이 없어.</div><p class="muted">기록을 남기지 못한 날이 있어도 괜찮아. 언제든 다시 시작하면 돼.</p></div>
+<div class="card"><h2>기상 시간</h2><div class="wake-time" id="wakeDisplay">아직 기록하지 않았어</div><button class="action" id="wakeButton">기상 기록하기</button><p class="small">버튼을 누른 순간의 시간이 오늘의 기상시간으로 저장돼.</p></div>
+<div class="stats"><div class="card"><label>오늘 공부</label><div class="stat" id="homeStudy">0분</div></div><div class="card"><label>오늘 운동</label><div class="stat" id="homeExercise">0분</div></div><div class="card"><label>오늘 독서</label><div class="stat" id="homeReading">0분</div></div></div>
 <div class="card"><h2>오늘의 기록</h2><div id="homeDiary" class="muted">아직 작성한 일기가 없어.</div></div>
 </section>
-
 <section id="study">
-<div class="card">
-<h2>공부 기록</h2>
-<label>과목</label>
-<select id="subject"></select>
-<div class="timer" id="timer">00:00:00</div>
-<div class="row">
-<button class="action" id="startTimer">시작</button>
-<button class="secondary" id="stopTimer">종료 및 저장</button>
-</div>
-<p class="small">타이머를 종료하면 공부 시간이 자동 저장돼.</p>
-</div>
-
-<div class="card">
-<h2>과목 관리</h2>
-<label>새 과목 이름</label>
-<input id="newSubject" placeholder="추가할 과목 이름">
-<button class="action" id="addSubject">과목 추가</button>
-<div style="margin-top:18px">
-<h3>등록된 과목</h3>
-<div id="subjectList"></div>
-</div>
-<p class="small">과목을 삭제하거나 이름을 바꿔도 과거 공부 기록은 그대로 보존돼.</p>
-</div>
-
-<div class="card">
-<h3>공부 시간 직접 입력</h3>
-<label>날짜</label><input type="date" id="studyDate">
-<label>과목</label><select id="manualSubject"></select>
-<label>공부 시간 (분)</label><input type="number" id="studyMinutes" min="1" placeholder="예: 90">
-<label>메모</label><input id="studyMemo" placeholder="오늘 공부한 내용">
-<button class="action" id="addStudy">기록 저장</button>
-</div>
+<div class="card"><h2>공부 기록</h2><label>과목</label><select id="subject"></select><div class="timer" id="timer">00:00:00</div><div class="row"><button class="action" id="startTimer">시작</button><button class="secondary" id="stopTimer">종료 및 저장</button></div><p class="small">타이머를 종료하면 공부 시간이 자동 저장돼.</p></div>
+<div class="card"><h2>과목 관리</h2><label>새 과목 이름</label><input id="newSubject" placeholder="추가할 과목 이름"><button class="action" id="addSubject">과목 추가</button><div style="margin-top:18px"><h3>등록된 과목</h3><div id="subjectList"></div></div><p class="small">과목을 삭제하거나 이름을 바꿔도 과거 공부 기록의 과목명은 그대로 보존돼.</p></div>
+<div class="card"><h3>공부 시간 직접 입력</h3><label>날짜</label><input type="date" id="studyDate"><label>과목</label><select id="manualSubject"></select><label>공부 시간 (분)</label><input type="number" id="studyMinutes" min="1" placeholder="예: 90"><label>메모</label><input id="studyMemo" placeholder="오늘 공부한 내용"><button class="action" id="addStudy">기록 저장</button></div>
 <div class="card"><h3>최근 공부 기록</h3><div id="studyList"></div></div>
 </section>
-
-<section id="exercise">
-<div class="card">
-<h2>운동 기록</h2>
-<label>날짜</label><input type="date" id="exerciseDate">
-<label>운동 종류</label><input id="exerciseType" placeholder="예: 러닝, 웨이트">
-<label>운동 시간 (분)</label><input type="number" id="exerciseMinutes" min="1" placeholder="예: 40">
-<label>메모</label><textarea id="exerciseMemo" placeholder="운동 내용이나 컨디션"></textarea>
-<button class="action" id="addExercise">운동 기록 저장</button>
-</div>
-<div class="card"><h3>최근 운동 기록</h3><div id="exerciseList"></div></div>
-</section>
-
+<section id="exercise"><div class="card"><h2>운동 기록</h2><label>날짜</label><input type="date" id="exerciseDate"><label>운동 종류</label><input id="exerciseType" placeholder="예: 러닝, 웨이트"><label>운동 시간 (분)</label><input type="number" id="exerciseMinutes" min="1" placeholder="예: 40"><label>메모</label><textarea id="exerciseMemo" placeholder="운동 내용이나 컨디션"></textarea><button class="action" id="addExercise">운동 기록 저장</button></div><div class="card"><h3>최근 운동 기록</h3><div id="exerciseList"></div></div></section>
 <section id="reading">
-<div class="card">
-<h2>나의 서재</h2>
-<label>책 제목</label><input id="bookTitle" placeholder="책 제목">
-<label>저자</label><input id="bookAuthor" placeholder="저자">
-<label>ISBN</label><input id="bookISBN" placeholder="ISBN 바코드 번호">
-<label>독서 상태</label>
-<select id="bookStatus"><option>읽고 싶은 책</option><option>읽는 중</option><option>완독</option></select>
-<label>전체 페이지</label><input type="number" id="bookTotal" min="0" placeholder="전체 페이지">
-<button class="action" id="addBook">서재에 등록</button>
-<p class="small">ISBN 자동 조회는 공공 API 연동 후 사용할 수 있어.</p>
-</div>
-
-<div class="card">
-<h3>독서 진행 기록</h3>
-<label>책 선택</label><select id="readingBook"></select>
-<label>날짜</label><input type="date" id="readingDate">
-<label>읽은 페이지</label><input type="number" id="readingPages" min="0" placeholder="현재 페이지">
-<label>독서 시간 (분)</label><input type="number" id="readingMinutes" min="0" placeholder="독서 시간">
-<label>독서 메모</label><textarea id="readingMemo" placeholder="인상 깊었던 문장이나 생각"></textarea>
-<button class="action" id="addReading">독서 기록 저장</button>
-</div>
-<div class="card"><h3>내 서재</h3><div id="bookList"></div></div>
-<div class="card"><h3>최근 독서 기록</h3><div id="readingList"></div></div>
+<div class="card"><h2>나의 서재</h2><label>책 제목</label><input id="bookTitle" placeholder="책 제목"><label>저자</label><input id="bookAuthor" placeholder="저자"><label>ISBN</label><input id="bookISBN" placeholder="ISBN 바코드 번호"><label>독서 상태</label><select id="bookStatus"><option>읽고 싶은 책</option><option>읽는 중</option><option>완독</option></select><label>전체 페이지</label><input type="number" id="bookTotal" min="0" placeholder="전체 페이지"><button class="action" id="addBook">서재에 등록</button><p class="small">ISBN 자동 조회는 공공 API 연동 후 사용할 수 있어.</p></div>
+<div class="card"><h3>독서 진행 기록</h3><label>책 선택</label><select id="readingBook"></select><label>날짜</label><input type="date" id="readingDate"><label>읽은 페이지</label><input type="number" id="readingPages" min="0" placeholder="현재 페이지"><label>독서 시간 (분)</label><input type="number" id="readingMinutes" min="0" placeholder="독서 시간"><label>독서 메모</label><textarea id="readingMemo" placeholder="인상 깊었던 문장이나 생각"></textarea><button class="action" id="addReading">독서 기록 저장</button></div>
+<div class="card"><h3>내 서재</h3><div id="bookList"></div></div><div class="card"><h3>최근 독서 기록</h3><div id="readingList"></div></div>
 </section>
-
-<section id="diary">
-<div class="card">
-<h2>하루 일기</h2>
-<label>날짜</label><input type="date" id="diaryDate">
-<label>제목</label><input id="diaryTitle" placeholder="오늘의 제목">
-<label>기분</label>
-<select id="diaryMood"><option>보통</option><option>좋음</option><option>행복함</option><option>평온함</option><option>답답함</option><option>우울함</option><option>피곤함</option></select>
-<label>오늘의 기록</label>
-<textarea id="diaryBody" placeholder="오늘 있었던 일, 생각, 감정 무엇이든 자유롭게 적어봐."></textarea>
-<button class="action" id="saveDiary">일기 저장</button>
-</div>
-<div class="card"><h3>지난 일기</h3><div id="diaryList"></div></div>
-</section>
-
-<section id="records">
-<div class="card">
-<h2>날짜별 기록</h2>
-<label>조회할 날짜</label><input type="date" id="filterDate">
-<div id="dateRecords"></div>
-</div>
-<div class="card">
-<h3>전체 누적 기록</h3>
-<div id="totalStats"></div>
-</div>
-</section>
-
-<section id="settings">
-<div class="card">
-<h2>데이터 백업</h2>
-<p class="muted">기록은 현재 사용 중인 브라우저에 저장돼. 기기를 바꾸거나 브라우저 데이터를 지우기 전에 백업해 줘.</p>
-<button class="action" id="exportData">JSON 백업 다운로드</button>
-<hr style="border:0;border-top:1px solid var(--line);margin:18px 0">
-<label>백업 파일 복원</label><input type="file" id="importFile" accept=".json,application/json">
-<button class="secondary" id="importData">백업 복원하기</button>
-</div>
-<div class="card">
-<h3>기록에 대하여</h3>
-<p class="muted">이 앱은 나를 감시하기 위한 도구가 아니야. 기록을 빠뜨린 날에도 아무런 불이익은 없어. 나의 시간을 천천히 돌아보는 공간이야.</p>
-</div>
-</section>
+<section id="diary"><div class="card"><h2>하루 일기</h2><label>날짜</label><input type="date" id="diaryDate"><label>제목</label><input id="diaryTitle" placeholder="오늘의 제목"><label>기분</label><select id="diaryMood"><option>보통</option><option>좋음</option><option>행복함</option><option>평온함</option><option>답답함</option><option>우울함</option><option>피곤함</option></select><label>오늘의 기록</label><textarea id="diaryBody" placeholder="오늘 있었던 일, 생각, 감정 무엇이든 자유롭게 적어봐."></textarea><button class="action" id="saveDiary">일기 저장</button></div><div class="card"><h3>지난 일기</h3><div id="diaryList"></div></div></section>
+<section id="calendar"><div class="card"><h2>생활 캘린더</h2><div class="calendar-head"><button class="secondary" id="prevMonth">이전 달</button><strong id="monthTitle"></strong><button class="secondary" id="nextMonth">다음 달</button></div><div class="calendar" id="calendarGrid"></div><p class="small">날짜를 누르면 해당 날짜의 기록을 아래에서 확인할 수 있어. 순액은 수입에서 지출을 뺀 금액이야.</p></div><div class="card"><h3 id="calendarDetailTitle">yyyy년 mm월 요약</h3><div id="calendarDetail"></div></div></section>
+<section id="dday"><div class="card"><h2>시험 일정 추가</h2><label>시험 이름</label><input id="ddayName" placeholder="예: 세무사 1차 시험"><label>시험 날짜</label><input type="date" id="ddayDate"><label>메모 (선택)</label><input id="ddayMemo" placeholder="시험 관련 메모"><button class="action" id="addDday">일정 추가</button></div><div class="card"><h3>등록된 일정</h3><div id="ddayList"></div><p class="small">오늘에 가장 가까운 시험 일정이 오늘 탭에 표시돼.</p></div></section>
+<section id="money"><div class="card"><h2>수입·지출 기록</h2><label>날짜</label><input type="date" id="moneyDate"><label>구분</label><select id="moneyType"><option value="income">수입</option><option value="expense">지출</option></select><label>금액 (원)</label><input type="number" id="moneyAmount" min="1" step="1" placeholder="예: 15000"><label>내용</label><input id="moneyMemo" placeholder="예: 아르바이트 급여, 식비"><button class="action" id="addMoney">내역 저장</button></div><div class="card"><h3>조회 날짜별 합계</h3><label>날짜 선택</label><input type="date" id="moneyFilterDate"><div id="moneySummary"></div></div><div class="card"><h3>최근 수입·지출 내역</h3><div id="moneyList"></div></div></section>
+<section id="records"><div class="card"><h2>날짜별 기록</h2><label>조회할 날짜</label><input type="date" id="filterDate"><div id="dateRecords"></div></div><div class="card"><h3>월간 누적기록</h3><div id="monthlyStats"></div></div><div class="card"><h3>연간 누적기록</h3><div id="yearlyStats"></div></div></section>
+<section id="settings"><div class="card"><h2>데이터 백업</h2><p class="muted">기록은 현재 사용 중인 브라우저에 저장돼. 기기를 바꾸거나 브라우저 데이터를 지우기 전에 백업해 줘.</p><button class="action" id="exportData">JSON 백업 다운로드</button><hr style="border:0;border-top:1px solid var(--line);margin:18px 0"><label>백업 파일 복원</label><input type="file" id="importFile" accept=".json,application/json"><button class="secondary" id="importData">백업 복원하기</button></div><div class="card"><h3>기록에 대하여</h3><p class="muted">이 앱은 나를 감시하기 위한 도구가 아니야. 기록을 빠뜨린 날에도 아무런 불이익은 없어. 나의 시간을 천천히 돌아보는 공간이야.</p></div></section>
 </main>
-
 <script>
 const KEY="myLifeRecord_v1";
-const defaults=["세법","재무회계","원가관리회계","재정학","상법"];
+const oldDefaults=["세법","재무회계","원가관리회계","재정학","상법"];
 let db;
 try{db=JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){db={}}
-db.study=Array.isArray(db.study)?db.study:[];
-db.exercise=Array.isArray(db.exercise)?db.exercise:[];
-db.books=Array.isArray(db.books)?db.books:[];
-db.reading=Array.isArray(db.reading)?db.reading:[];
-db.diaries=Array.isArray(db.diaries)?db.diaries:[];
-db.subjects=Array.isArray(db.subjects)?db.subjects:defaults.slice();
+for(const k of ["study","exercise","books","reading","diaries"])db[k]=Array.isArray(db[k])?db[k]:[];
+db.subjects=Array.isArray(db.subjects)?db.subjects:[];
+// 기존 버전의 기본 과목 5개만 제거하고, 사용자가 추가한 다른 과목은 보존한다.
+if(!db.subjectDefaultsRemovedV2){db.subjects=db.subjects.filter(s=>!oldDefaults.includes(s));db.subjectDefaultsRemovedV2=true;}
 db.wakeLogs=db.wakeLogs&&typeof db.wakeLogs==="object"?db.wakeLogs:{};
-
+db.ddays=Array.isArray(db.ddays)?db.ddays:[];
+db.money=Array.isArray(db.money)?db.money:[];
+// 기존 기록에도 고유 ID를 부여해 수정·삭제 시 정확한 항목을 찾는다.
+for(const key of ["study","exercise","reading","diaries","money"])db[key].forEach((x,i)=>{if(!x.id)x.id=key+"_"+Date.now()+"_"+i+"_"+Math.random().toString(16).slice(2);});
 let timerStart=null,timerInterval=null,timerSubject="";
+let calendarMonth=new Date();calendarMonth=new Date(calendarMonth.getFullYear(),calendarMonth.getMonth(),1);
+let selectedCalendarDate=new Date().toLocaleDateString("sv-SE");
 const $=id=>document.getElementById(id);
 const today=()=>new Date().toLocaleDateString("sv-SE");
 const save=()=>{localStorage.setItem(KEY,JSON.stringify(db));render()};
 const safe=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const mins=n=>Math.floor(n||0)+"분";
-function sum(arr,date){return arr.filter(x=>!date||x.date===date).reduce((a,x)=>a+(Number(x.minutes)||0),0)}
-
-function refreshSubjects(){
-const options=db.subjects.map(s=>`<option value="${safe(s)}">${safe(s)}</option>`).join("");
-$("subject").innerHTML=options;
-$("manualSubject").innerHTML=options;
-$("subjectList").innerHTML=db.subjects.map((s,i)=>`
-<div class="item">
-<div class="row"><b>${safe(s)}</b>
-<button class="secondary" onclick="renameSubject(${i})">이름 변경</button>
-<button class="danger" onclick="deleteSubject(${i})">삭제</button></div>
-</div>`).join("")||'<p class="muted">등록된 과목이 없어. 새 과목을 추가해 줘.</p>';
-}
-
-window.renameSubject=i=>{
-const old=db.subjects[i];
-const next=prompt("새 과목 이름을 입력해 줘.",old);
-if(next===null)return;
-const name=next.trim();
-if(!name)return alert("과목명을 입력해 줘.");
-if(db.subjects.some((s,j)=>j!==i&&s===name))return alert("이미 등록된 과목이야.");
-db.subjects[i]=name;
-save();
-};
-
-window.deleteSubject=i=>{
-const name=db.subjects[i];
-if(!confirm("과목 '"+name+"'을 삭제할까?\n과거 공부 기록의 과목명은 그대로 보존돼."))return;
-db.subjects.splice(i,1);
-save();
-};
-
-function showList(id,arr,fields){
-$(id).innerHTML=arr.slice().reverse().slice(0,20).map(x=>
-`<div class="item"><b>${safe(x.title||x.subject||x.type||"기록")}</b>
-<div class="small">${safe(x.date)} · ${safe(fields(x))}</div>
-${x.memo?`<p class="muted">${safe(x.memo)}</p>`:""}</div>`
-).join("")||'<p class="muted">아직 기록이 없어.</p>';
-}
-
-function render(){
-const d=today();
-$("todayDate").textContent=d;
-$("homeStudy").textContent=mins(sum(db.study,d));
-$("homeExercise").textContent=mins(sum(db.exercise,d));
-$("homeReading").textContent=mins(sum(db.reading,d));
-const wake=db.wakeLogs[d];
-$("wakeDisplay").textContent=wake||"아직 기록하지 않았어";
-$("wakeButton").textContent=wake?"기상시간 다시 기록하기":"기상 기록하기";
-const diary=db.diaries.find(x=>x.date===d);
-$("homeDiary").textContent=diary?(diary.title||diary.body):"오늘의 일기를 아직 쓰지 않았어.";
-refreshSubjects();
-
-showList("studyList",db.study,x=>x.subject+" · "+mins(x.minutes));
-showList("exerciseList",db.exercise,x=>x.type+" · "+mins(x.minutes));
-showList("readingList",db.reading,x=>(x.book||"독서")+" · "+mins(x.minutes)+" · "+(x.pages||0)+"페이지");
-showList("diaryList",db.diaries,x=>x.mood);
-
-$("bookList").innerHTML=db.books.map((b,i)=>`
-<div class="item"><b>${safe(b.title)}</b>
-<div class="small">${safe(b.author)} · ${safe(b.status)} · ${safe(b.isbn)}</div>
-<button class="danger" onclick="removeBook(${i})">삭제</button></div>`
-).join("")||'<p class="muted">등록된 책이 없어.</p>';
-
-$("readingBook").innerHTML=db.books.map(b=>`<option>${safe(b.title)}</option>`).join("");
-
-$("totalStats").innerHTML=`공부 ${mins(sum(db.study))} · 운동 ${mins(sum(db.exercise))} · 독서 ${mins(sum(db.reading))}<br>책 ${db.books.length}권 · 일기 ${db.diaries.length}개`;
-
-const fd=$("filterDate").value||d;
-const entries=[
-...db.study.filter(x=>x.date===fd).map(x=>`공부 · ${safe(x.subject)} · ${mins(x.minutes)}`),
-...db.exercise.filter(x=>x.date===fd).map(x=>`운동 · ${safe(x.type)} · ${mins(x.minutes)}`),
-...db.reading.filter(x=>x.date===fd).map(x=>`독서 · ${safe(x.book)} · ${mins(x.minutes)}`),
-...db.diaries.filter(x=>x.date===fd).map(x=>`일기 · ${safe(x.title)} · ${safe(x.body)}`)
-];
-const wakeForDate=db.wakeLogs[fd];
-if(wakeForDate)entries.unshift(`기상 시간 · ${safe(wakeForDate)}`);
-$("dateRecords").innerHTML=entries.map(x=>`<div class="item">${x}</div>`).join("")||'<p class="muted">이 날짜에는 저장된 기록이 없어.</p>';
-}
-
-function add(id,obj){db[id].push(obj);save()}
-
-document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>{
-document.querySelectorAll("nav button").forEach(x=>x.classList.remove("active"));
-document.querySelectorAll("main section").forEach(x=>x.classList.remove("active"));
-b.classList.add("active");
-$(b.dataset.tab).classList.add("active");
-render();
-});
-
-$("wakeButton").onclick=()=>{
-const d=today();
-const now=new Date();
-const time=now.toLocaleTimeString("ko-KR",{hour:"2-digit",minute:"2-digit",hour12:false});
-if(db.wakeLogs[d]&&!confirm("이미 "+db.wakeLogs[d]+"에 기록되어 있어. 현재 시간 "+time+"으로 변경할까?"))return;
-db.wakeLogs[d]=time;
-save();
-};
-
-$("addSubject").onclick=()=>{
-const name=$("newSubject").value.trim();
-if(!name)return alert("과목 이름을 입력해 줘.");
-if(db.subjects.includes(name))return alert("이미 등록된 과목이야.");
-db.subjects.push(name);
-$("newSubject").value="";
-save();
-};
-
-["studyDate","exerciseDate","readingDate","diaryDate","filterDate"].forEach(id=>$(id).value=today());
-
-$("addStudy").onclick=()=>{
-let m=+$("studyMinutes").value;
-if(!m)return alert("공부 시간을 입력해 줘.");
-add("study",{date:$("studyDate").value,subject:$("manualSubject").value||"기타",minutes:m,memo:$("studyMemo").value});
-$("studyMinutes").value="";
-$("studyMemo").value="";
-};
-
-$("addExercise").onclick=()=>{
-let m=+$("exerciseMinutes").value;
-if(!m)return alert("운동 시간을 입력해 줘.");
-add("exercise",{date:$("exerciseDate").value,type:$("exerciseType").value||"운동",minutes:m,memo:$("exerciseMemo").value});
-$("exerciseMinutes").value="";
-$("exerciseMemo").value="";
-};
-
-$("addBook").onclick=()=>{
-let t=$("bookTitle").value.trim();
-if(!t)return alert("책 제목을 입력해 줘.");
-db.books.push({title:t,author:$("bookAuthor").value,isbn:$("bookISBN").value,status:$("bookStatus").value,total:$("bookTotal").value});
-save();
-$("bookTitle").value="";
-$("bookAuthor").value="";
-$("bookISBN").value="";
-};
-
-window.removeBook=i=>{
-if(confirm("이 책을 서재에서 삭제할까?")){db.books.splice(i,1);save()}
-};
-
-$("addReading").onclick=()=>{
-let m=+$("readingMinutes").value;
-if(!m)return alert("독서 시간을 입력해 줘.");
-add("reading",{date:$("readingDate").value,book:$("readingBook").value,minutes:m,pages:$("readingPages").value,memo:$("readingMemo").value});
-};
-
-$("saveDiary").onclick=()=>{
-let d=$("diaryDate").value;
-let entry={date:d,title:$("diaryTitle").value,mood:$("diaryMood").value,body:$("diaryBody").value};
-let i=db.diaries.findIndex(x=>x.date===d);
-if(i>=0)db.diaries[i]=entry;else db.diaries.push(entry);
-save();
-alert("일기를 저장했어.");
-};
-
-$("filterDate").onchange=render;
-
-$("startTimer").onclick=()=>{
-if(timerStart)return;
-if(!$("subject").value)return alert("먼저 과목을 추가해 줘.");
-timerSubject=$("subject").value;
-timerStart=Date.now();
-$("startTimer").disabled=true;
-timerInterval=setInterval(()=>{
-let s=Math.floor((Date.now()-timerStart)/1000);
-$("timer").textContent=[Math.floor(s/3600),Math.floor(s%3600/60),s%60].map(n=>String(n).padStart(2,"0")).join(":");
-},1000);
-};
-
-$("stopTimer").onclick=()=>{
-if(!timerStart)return alert("먼저 타이머를 시작해 줘.");
-let m=Math.floor((Date.now()-timerStart)/60000);
-clearInterval(timerInterval);
-timerStart=null;
-$("startTimer").disabled=false;
-$("timer").textContent="00:00:00";
-if(m>0)add("study",{date:today(),subject:timerSubject,minutes:m,memo:"타이머 기록"});
-else alert("1분 미만이라 저장하지 않았어.");
-};
-
-$("exportData").onclick=()=>{
-let blob=new Blob([JSON.stringify(db,null,2)],{type:"application/json"});
-let a=document.createElement("a");
-a.href=URL.createObjectURL(blob);
-a.download="my-life-record-backup.json";
-a.click();
-URL.revokeObjectURL(a.href);
-};
-
-$("importData").onclick=()=>{
-let f=$("importFile").files[0];
-if(!f)return alert("백업 파일을 선택해 줘.");
-let r=new FileReader();
-r.onload=()=>{
-try{
-let x=JSON.parse(r.result);
-if(!x.study||!x.diaries||!x.books)throw Error();
-x.subjects=Array.isArray(x.subjects)?x.subjects:defaults.slice();
-x.wakeLogs=x.wakeLogs&&typeof x.wakeLogs==="object"?x.wakeLogs:{};
-if(confirm("현재 기록을 백업 파일 내용으로 교체할까?")){
-db=x;
-save();
-alert("복원 완료!");
-}
-}catch(e){alert("올바른 백업 파일이 아니야.")}
-};
-r.readAsText(f);
-};
-
+const mins=n=>Math.floor(Number(n)||0)+"분";
+const won=n=>(Number(n)||0).toLocaleString("ko-KR")+"원";
+const sum=(arr,date)=>arr.filter(x=>!date||x.date===date).reduce((a,x)=>a+(Number(x.minutes)||0),0);
+const moneyTotals=date=>{const a=db.money.filter(x=>x.date===date);const income=a.filter(x=>x.type==="income").reduce((s,x)=>s+Number(x.amount||0),0);const expense=a.filter(x=>x.type==="expense").reduce((s,x)=>s+Number(x.amount||0),0);return{income,expense,net:income-expense}};
+const dateLabel=d=>{if(!d)return "날짜 미정";const [y,m,day]=d.split("-").map(Number);return `${y}년 ${m}월 ${day}일`;};
+function refreshSubjects(){const opts=db.subjects.map(s=>`<option value="${safe(s)}">${safe(s)}</option>`).join("");$("subject").innerHTML='<option value="">과목을 선택해 줘</option>'+opts;$("manualSubject").innerHTML='<option value="">과목 선택</option>'+opts;$("subjectList").innerHTML=db.subjects.map((s,i)=>`<div class="item"><div class="row"><b>${safe(s)}</b><button class="secondary" onclick="renameSubject(${i})">이름 변경</button><button class="danger" onclick="deleteSubject(${i})">삭제</button></div></div>`).join("")||'<p class="muted">등록된 과목이 없어. 과목을 직접 추가해 줘.</p>';}
+window.renameSubject=i=>{const old=db.subjects[i],next=prompt("새 과목 이름을 입력해 줘.",old);if(next===null)return;const name=next.trim();if(!name)return alert("과목명을 입력해 줘.");if(db.subjects.some((s,j)=>j!==i&&s===name))return alert("이미 등록된 과목이야.");db.subjects[i]=name;save();};
+window.deleteSubject=i=>{const name=db.subjects[i];if(!confirm("과목 '"+name+"'을 삭제할까?\n과거 공부 기록의 과목명은 그대로 보존돼."))return;db.subjects.splice(i,1);save();};
+function showList(id,arr,kind,fields){$(id).innerHTML=arr.slice().sort((a,b)=>(b.date||"").localeCompare(a.date||"")).slice(0,30).map(x=>`<div class="item"><div class="row"><div><b>${safe(x.title||x.subject||x.type||x.book||"기록")}</b><div class="small">${safe(x.date)} · ${safe(fields(x))}</div>${x.memo?`<p class="muted">${safe(x.memo)}</p>`:""}</div><div style="display:flex;gap:6px;flex:0 0 auto"><button class="secondary" onclick="editRecord('${kind}','${x.id}')">수정</button><button class="danger" onclick="deleteRecord('${kind}','${x.id}')">삭제</button></div></div></div>`).join("")||'<p class="muted">아직 기록이 없어.</p>';}
+window.deleteRecord=(kind,id)=>{const labels={study:"공부",exercise:"운동",reading:"독서",diaries:"일기",money:"수입·지출"};if(!confirm("이 "+labels[kind]+" 기록을 삭제할까?"))return;db[kind]=db[kind].filter(x=>x.id!==id);save();};
+window.editRecord=(kind,id)=>{const x=db[kind].find(v=>v.id===id);if(!x)return alert("기록을 찾을 수 없어.");const ask=(label,value)=>prompt(label,value??"");let date=x.date||today();let nextDate=ask("날짜 (YYYY-MM-DD)",date);if(nextDate===null)return;if(!/^\d{4}-\d{2}-\d{2}$/.test(nextDate))return alert("날짜 형식을 YYYY-MM-DD로 입력해 줘.");
+ if(kind==="study"){let subject=ask("과목",x.subject);if(subject===null)return;let minutes=ask("공부 시간 (분)",x.minutes);if(minutes===null)return;if(!Number.isFinite(Number(minutes))||Number(minutes)<=0)return alert("공부 시간은 1분 이상으로 입력해 줘.");let memo=ask("메모",x.memo);if(memo===null)return;Object.assign(x,{date:nextDate,subject,minutes:Number(minutes),memo});}
+ else if(kind==="exercise"){let type=ask("운동 종류",x.type);if(type===null)return;let minutes=ask("운동 시간 (분)",x.minutes);if(minutes===null)return;if(!Number.isFinite(Number(minutes))||Number(minutes)<=0)return alert("운동 시간은 1분 이상으로 입력해 줘.");let memo=ask("메모",x.memo);if(memo===null)return;Object.assign(x,{date:nextDate,type,minutes:Number(minutes),memo});}
+ else if(kind==="reading"){let book=ask("책 제목",x.book);if(book===null)return;let minutes=ask("독서 시간 (분)",x.minutes);if(minutes===null)return;if(!Number.isFinite(Number(minutes))||Number(minutes)<0)return alert("독서 시간을 확인해 줘.");let pages=ask("읽은 페이지",x.pages);if(pages===null)return;let memo=ask("독서 메모",x.memo);if(memo===null)return;Object.assign(x,{date:nextDate,book,minutes:Number(minutes),pages,memo});}
+ else if(kind==="diaries"){let title=ask("일기 제목",x.title);if(title===null)return;let mood=ask("기분",x.mood);if(mood===null)return;let body=ask("일기 내용",x.body);if(body===null)return;Object.assign(x,{date:nextDate,title,mood,body});}
+ else if(kind==="money"){let type=ask("구분을 입력해 줘 (수입 또는 지출)",x.type==="income"?"수입":"지출");if(type===null)return;type=type==="수입"?"income":type==="지출"?"expense":"";if(!type)return alert("수입 또는 지출로 입력해 줘.");let amount=ask("금액 (원)",x.amount);if(amount===null)return;if(!Number.isFinite(Number(amount))||Number(amount)<=0)return alert("금액은 0보다 크게 입력해 줘.");let memo=ask("내용",x.memo);if(memo===null)return;Object.assign(x,{date:nextDate,type,amount:Number(amount),memo});}
+ save();};
+function getDdayText(item){const diff=Math.round((new Date(item.date+"T00:00:00")-new Date(today()+"T00:00:00"))/86400000);return diff===0?"D-Day":diff>0?`D-${diff}`:`D+${Math.abs(diff)}`;}
+function renderDdays(){const sorted=db.ddays.slice().sort((a,b)=>a.date.localeCompare(b.date));const upcoming=sorted.find(x=>x.date>=today())||sorted[sorted.length-1];$("homeDday").textContent=upcoming?`${upcoming.name} · ${getDdayText(upcoming)}`:"등록된 시험 일정이 없어.";$("ddayList").innerHTML=sorted.map((x,i)=>`<div class="item"><div class="row"><div><b>${safe(x.name)}</b><div class="small">${dateLabel(x.date)} · ${getDdayText(x)}</div>${x.memo?`<div class="small">${safe(x.memo)}</div>`:""}</div><button class="danger" onclick="deleteDday(${i})">삭제</button></div></div>`).join("")||'<p class="muted">아직 등록된 일정이 없어.</p>';}
+window.deleteDday=i=>{if(confirm("이 시험 일정을 삭제할까?")){db.ddays.splice(i,1);save();}};
+function renderCalendar(){const y=calendarMonth.getFullYear(),m=calendarMonth.getMonth();$("monthTitle").textContent=`${y}년 ${m+1}월`;const first=new Date(y,m,1).getDay(),last=new Date(y,m+1,0).getDate();let html=["일","월","화","수","목","금","토"].map(x=>`<div class="cal-week">${x}</div>`).join("");for(let i=0;i<first;i++)html+='<div class="cal-day empty"></div>';for(let day=1;day<=last;day++){const d=`${y}-${String(m+1).padStart(2,"0")}-${String(day).padStart(2,"0")}`;const st=sum(db.study,d),ex=sum(db.exercise,d),rd=sum(db.reading,d),net=moneyTotals(d).net;const cls=["cal-day",d===selectedCalendarDate?"selected":"",d===today()?"today":""].join(" ");html+=`<div class="${cls}" onclick="selectCalendarDate('${d}')"><div class="cal-num">${day}</div><div class="cal-info">공부 ${st?mins(st):"-"}<br>운동 ${ex?mins(ex):"-"}<br>독서 ${rd?mins(rd):"-"}</div><div class="cal-net ${net>0?"positive":net<0?"negative":""}">${net===0?"순액 0원":(net>0?"+":"-")+won(Math.abs(net))}</div></div>`;}$("calendarGrid").innerHTML=html;renderCalendarDetail();}
+window.selectCalendarDate=d=>{selectedCalendarDate=d;renderCalendar();};
+function renderCalendarDetail(){const y=String(calendarMonth.getFullYear()),m=String(calendarMonth.getMonth()+1).padStart(2,"0");const prefix=y+"-"+m;const group=arr=>arr.filter(x=>(x.date||"").startsWith(prefix));const st=sum(group(db.study)),ex=sum(group(db.exercise)),rd=sum(group(db.reading));const entries=db.money.filter(x=>(x.date||"").startsWith(prefix));const income=entries.filter(x=>x.type==="income").reduce((a,x)=>a+Number(x.amount||0),0),expense=entries.filter(x=>x.type==="expense").reduce((a,x)=>a+Number(x.amount||0),0),net=income-expense;$("calendarDetailTitle").textContent=`${Number(y)}년 ${Number(m)}월 요약`;$("calendarDetail").innerHTML=`<div class="item">공부 시간 <b>${mins(st)}</b></div><div class="item">운동 시간 <b>${mins(ex)}</b></div><div class="item">독서 시간 <b>${mins(rd)}</b></div><div class="item">수입 <b class="positive">${won(income)}</b></div><div class="item">지출 <b class="negative">${won(expense)}</b></div><div class="item">순액 <b class="${net>0?"positive":net<0?"negative":""}">${net>0?"+":""}${won(net)}</b></div>`;}
+function renderMoney(){const d=$("moneyFilterDate").value||today(),t=moneyTotals(d);$("moneySummary").innerHTML=`<div class="item">수입 <b class="positive">${won(t.income)}</b></div><div class="item">지출 <b class="negative">${won(t.expense)}</b></div><div class="item">순액 <b class="${t.net>0?"positive":t.net<0?"negative":""}">${t.net>0?"+":""}${won(t.net)}</b></div>`;const arr=db.money.slice().sort((a,b)=>(b.date||"").localeCompare(a.date||""));$("moneyList").innerHTML=arr.map(x=>`<div class="item"><div class="row"><div><span class="pill">${x.type==="income"?"수입":"지출"}</span> <b class="money-amount ${x.type==="income"?"positive":"negative"}">${x.type==="income"?"+":"−"}${won(x.amount)}</b><div class="small">${safe(x.date)} · ${safe(x.memo||"내용 없음")}</div></div><div style="display:flex;gap:6px;flex:0 0 auto"><button class="secondary" onclick="editRecord('money','${x.id}')">수정</button><button class="danger" onclick="deleteRecord('money','${x.id}')">삭제</button></div></div></div>`).join("")||'<p class="muted">아직 수입·지출 기록이 없어.</p>';}
+function render(){const d=today();const fd=$("filterDate").value||d;$("todayDate").textContent=d;$("homeStudy").textContent=mins(sum(db.study,d));$("homeExercise").textContent=mins(sum(db.exercise,d));$("homeReading").textContent=mins(sum(db.reading,d));const wake=db.wakeLogs[d];$("wakeDisplay").textContent=wake||"아직 기록하지 않았어";$("wakeButton").textContent=wake?"기상시간 다시 기록하기":"기상 기록하기";const diary=db.diaries.find(x=>x.date===d);$("homeDiary").textContent=diary?(diary.title||diary.body):"오늘의 일기를 아직 쓰지 않았어.";refreshSubjects();showList("studyList",db.study,"study",x=>x.subject+" · "+mins(x.minutes));showList("exerciseList",db.exercise,"exercise",x=>x.type+" · "+mins(x.minutes));showList("readingList",db.reading,"reading",x=>(x.book||"독서")+" · "+mins(x.minutes)+" · "+(x.pages||0)+"페이지");showList("diaryList",db.diaries,"diaries",x=>x.mood);$("bookList").innerHTML=db.books.map((b,i)=>`<div class="item"><b>${safe(b.title)}</b><div class="small">${safe(b.author)} · ${safe(b.status)} · ${safe(b.isbn)}</div><button class="danger" onclick="removeBook(${i})">삭제</button></div>`).join("")||'<p class="muted">등록된 책이 없어.</p>';$("readingBook").innerHTML=db.books.map(b=>`<option>${safe(b.title)}</option>`).join("");const year=fd.slice(0,4),month=fd.slice(0,7);const byPeriod=prefix=>({study:sum(db.study.filter(x=>(x.date||"").startsWith(prefix))),exercise:sum(db.exercise.filter(x=>(x.date||"").startsWith(prefix))),reading:sum(db.reading.filter(x=>(x.date||"").startsWith(prefix))),income:db.money.filter(x=>(x.date||"").startsWith(prefix)&&x.type==="income").reduce((a,x)=>a+Number(x.amount||0),0),expense:db.money.filter(x=>(x.date||"").startsWith(prefix)&&x.type==="expense").reduce((a,x)=>a+Number(x.amount||0),0)});const ms=byPeriod(month),ys=byPeriod(year);$("monthlyStats").innerHTML=`<b>${year}년 ${Number(month.slice(5,7))}월</b><br>공부 ${mins(ms.study)} · 운동 ${mins(ms.exercise)} · 독서 ${mins(ms.reading)}<br>수입 ${won(ms.income)} · 지출 ${won(ms.expense)} · 순액 ${won(ms.income-ms.expense)}`;$("yearlyStats").innerHTML=`<b>${year}년</b><br>공부 ${mins(ys.study)} · 운동 ${mins(ys.exercise)} · 독서 ${mins(ys.reading)}<br>수입 ${won(ys.income)} · 지출 ${won(ys.expense)} · 순액 ${won(ys.income-ys.expense)}`;const entries=[...db.study.filter(x=>x.date===fd).map(x=>`공부 · ${safe(x.subject)} · ${mins(x.minutes)}`),...db.exercise.filter(x=>x.date===fd).map(x=>`운동 · ${safe(x.type)} · ${mins(x.minutes)}`),...db.reading.filter(x=>x.date===fd).map(x=>`독서 · ${safe(x.book)} · ${mins(x.minutes)}`),...db.diaries.filter(x=>x.date===fd).map(x=>`일기 · ${safe(x.title)} · ${safe(x.body)}`),...db.money.filter(x=>x.date===fd).map(x=>`${x.type==="income"?"수입":"지출"} · ${won(x.amount)} · ${safe(x.memo)}`)];const w=db.wakeLogs[fd];if(w)entries.unshift(`기상 시간 · ${safe(w)}`);$("dateRecords").innerHTML=entries.map(x=>`<div class="item">${x}</div>`).join("")||'<p class="muted">이 날짜에는 저장된 기록이 없어.</p>';renderDdays();renderCalendar();renderMoney();}
+function add(id,obj){obj.id=obj.id||id+"_"+Date.now()+"_"+Math.random().toString(16).slice(2);db[id].push(obj);save();}
+document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>{document.querySelectorAll("nav button").forEach(x=>x.classList.remove("active"));document.querySelectorAll("main section").forEach(x=>x.classList.remove("active"));b.classList.add("active");$(b.dataset.tab).classList.add("active");render();});
+$("wakeButton").onclick=()=>{const d=today(),now=new Date(),time=now.toLocaleTimeString("ko-KR",{hour:"2-digit",minute:"2-digit",hour12:false});if(db.wakeLogs[d]&&!confirm("이미 "+db.wakeLogs[d]+"에 기록되어 있어. 현재 시간 "+time+"으로 변경할까?"))return;db.wakeLogs[d]=time;save();};
+$("addSubject").onclick=()=>{const name=$("newSubject").value.trim();if(!name)return alert("과목 이름을 입력해 줘.");if(db.subjects.includes(name))return alert("이미 등록된 과목이야.");db.subjects.push(name);$("newSubject").value="";save();};
+["studyDate","exerciseDate","readingDate","diaryDate","filterDate","moneyDate","moneyFilterDate","ddayDate"].forEach(id=>$(id).value=today());
+$("addStudy").onclick=()=>{const m=+$("studyMinutes").value;if(!m)return alert("공부 시간을 입력해 줘.");if(!$("manualSubject").value)return alert("먼저 과목관리에서 과목을 추가하고 선택해 줘.");add("study",{date:$("studyDate").value,subject:$("manualSubject").value,minutes:m,memo:$("studyMemo").value});$("studyMinutes").value="";$("studyMemo").value="";};
+$("addExercise").onclick=()=>{const m=+$("exerciseMinutes").value;if(!m)return alert("운동 시간을 입력해 줘.");add("exercise",{date:$("exerciseDate").value,type:$("exerciseType").value||"운동",minutes:m,memo:$("exerciseMemo").value});$("exerciseMinutes").value="";$("exerciseMemo").value="";};
+$("addBook").onclick=()=>{const t=$("bookTitle").value.trim();if(!t)return alert("책 제목을 입력해 줘.");db.books.push({title:t,author:$("bookAuthor").value,isbn:$("bookISBN").value,status:$("bookStatus").value,total:$("bookTotal").value});save();$("bookTitle").value="";$("bookAuthor").value="";$("bookISBN").value="";};
+window.removeBook=i=>{if(confirm("이 책을 서재에서 삭제할까?")){db.books.splice(i,1);save();}};
+$("addReading").onclick=()=>{const m=+$("readingMinutes").value;if(!m)return alert("독서 시간을 입력해 줘.");add("reading",{date:$("readingDate").value,book:$("readingBook").value,minutes:m,pages:$("readingPages").value,memo:$("readingMemo").value});};
+$("saveDiary").onclick=()=>{const d=$("diaryDate").value,entry={id:"diary_"+Date.now()+"_"+Math.random().toString(16).slice(2),date:d,title:$("diaryTitle").value,mood:$("diaryMood").value,body:$("diaryBody").value};const i=db.diaries.findIndex(x=>x.date===d);if(i>=0)db.diaries[i]=entry;else db.diaries.push(entry);save();alert("일기를 저장했어.");};
+$("addDday").onclick=()=>{const name=$("ddayName").value.trim(),date=$("ddayDate").value;if(!name||!date)return alert("시험 이름과 날짜를 입력해 줘.");db.ddays.push({id:Date.now().toString()+Math.random().toString(16).slice(2),name,date,memo:$("ddayMemo").value});$("ddayName").value="";$("ddayMemo").value="";save();};
+$("addMoney").onclick=()=>{const date=$("moneyDate").value,amount=Number($("moneyAmount").value),type=$("moneyType").value;if(!date||!Number.isFinite(amount)||amount<=0)return alert("날짜와 0보다 큰 금액을 입력해 줘.");db.money.push({id:Date.now().toString()+Math.random().toString(16).slice(2),date,type,amount,memo:$("moneyMemo").value.trim()});$("moneyAmount").value="";$("moneyMemo").value="";save();};
+$("moneyFilterDate").onchange=renderMoney;$("filterDate").onchange=render;
+$("prevMonth").onclick=()=>{calendarMonth=new Date(calendarMonth.getFullYear(),calendarMonth.getMonth()-1,1);renderCalendar();};$("nextMonth").onclick=()=>{calendarMonth=new Date(calendarMonth.getFullYear(),calendarMonth.getMonth()+1,1);renderCalendar();};
+$("startTimer").onclick=()=>{if(timerStart)return;if(!$ ("subject").value)return alert("먼저 과목관리에서 과목을 추가해 줘.");timerSubject=$("subject").value;timerStart=Date.now();$("startTimer").disabled=true;timerInterval=setInterval(()=>{const s=Math.floor((Date.now()-timerStart)/1000);$("timer").textContent=[Math.floor(s/3600),Math.floor(s%3600/60),s%60].map(n=>String(n).padStart(2,"0")).join(":");},1000);};
+$("stopTimer").onclick=()=>{if(!timerStart)return alert("먼저 타이머를 시작해 줘.");const m=Math.floor((Date.now()-timerStart)/60000);clearInterval(timerInterval);timerStart=null;$("startTimer").disabled=false;$("timer").textContent="00:00:00";if(m>0)add("study",{date:today(),subject:timerSubject,minutes:m,memo:"타이머 기록"});else alert("1분 미만이라 저장하지 않았어.");};
+$("exportData").onclick=()=>{const blob=new Blob([JSON.stringify(db,null,2)],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="my-life-record-backup.json";a.click();URL.revokeObjectURL(a.href);};
+$("importData").onclick=()=>{const f=$("importFile").files[0];if(!f)return alert("백업 파일을 선택해 줘.");const r=new FileReader();r.onload=()=>{try{const x=JSON.parse(r.result);if(!Array.isArray(x.study)||!Array.isArray(x.diaries)||!Array.isArray(x.books))throw Error();for(const k of ["exercise","reading","money","ddays"])x[k]=Array.isArray(x[k])?x[k]:[];x.subjects=Array.isArray(x.subjects)?x.subjects:[];x.subjectDefaultsRemovedV2=true;x.wakeLogs=x.wakeLogs&&typeof x.wakeLogs==="object"?x.wakeLogs:{};if(confirm("현재 기록을 백업 파일 내용으로 교체할까?")){db=x;save();alert("복원 완료!");}}catch(e){alert("올바른 백업 파일이 아니야.");}};r.readAsText(f);};
 render();
 </script>
 </body>
