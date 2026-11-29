@@ -6,24 +6,31 @@
 <meta name="theme-color" content="#f6f4ef">
 <title>My Life Record</title>
 <style>
-:root{--bg:#f6f4ef;--card:#fff;--ink:#292923;--muted:#85857b;--line:#e9e6de;--accent:#687b69;--red:#a34c42;--blue:#536d91}
+:root{--bg:#f6f4ef;--card:#fff;--ink:#292923;--muted:#85857b;--line:#e9e6de;--accent:#687b69;--red:#a34c42;--blue:#536d91;--soft:#f1f0eb;--day:#faf9f6;--today:#f0f3ed;--cal-ink:#555}
+body[data-theme="black"]{--bg:#121212;--card:#1e1e1e;--ink:#f2f2f2;--muted:#aaa;--line:#383838;--accent:#858585;--red:#ff9388;--blue:#9bbcff;--soft:#2b2b2b;--day:#252525;--today:#303030;--cal-ink:#ddd}
+body[data-theme="pink"]{--bg:#f8dce8;--card:#fff5f9;--ink:#482337;--muted:#86566d;--line:#e9b8cc;--accent:#c94f83;--red:#a83d60;--blue:#526fae;--soft:#f1c5d8;--day:#fceaf1;--today:#f3c9dc;--cal-ink:#65384f}
+body[data-theme="yellow"]{--bg:#f4e5b8;--card:#fff9e8;--ink:#493a19;--muted:#806a35;--line:#e3d095;--accent:#b88712;--red:#a64e35;--blue:#496b91;--soft:#eddaa0;--day:#fbf2d5;--today:#efdda9;--cal-ink:#5e4c24}
+body[data-theme="blue"]{--bg:#d8e7f8;--card:#f4f8ff;--ink:#203650;--muted:#5d7694;--line:#b8cde6;--accent:#3974b8;--red:#a9434b;--blue:#3974b8;--soft:#c5daf2;--day:#eaf2fc;--today:#c4daf3;--cal-ink:#354f70}
+body[data-theme="purple"]{--bg:#e3d9f5;--card:#faf6ff;--ink:#38284f;--muted:#766392;--line:#cfc0e8;--accent:#7954b7;--red:#a64265;--blue:#586fb0;--soft:#d5c7ee;--day:#f2edfb;--today:#d8c9f1;--cal-ink:#4e3c6c}
+body[data-theme="gray"]{--bg:#dfe2e7;--card:#f8f9fb;--ink:#292e35;--muted:#626b77;--line:#c5cbd3;--accent:#626f80;--red:#a44747;--blue:#506f91;--soft:#d0d5dc;--day:#f0f2f5;--today:#d4d9e1;--cal-ink:#424a55}
+body[data-theme="brown"]{--bg:#e7d7c7;--card:#fbf5ee;--ink:#403024;--muted:#79614e;--line:#d4bda8;--accent:#8c5f3d;--red:#a34b3c;--blue:#526f7d;--soft:#ddc8b4;--day:#f5ece2;--today:#dfc8b1;--cal-ink:#574332}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
 header{padding:27px 20px 17px;max-width:950px;margin:auto}
 h1{font-size:25px;margin:0 0 5px;letter-spacing:-1px}
 .sub,.muted{color:var(--muted);font-size:13px;line-height:1.6}
 nav{display:flex;gap:7px;overflow:auto;padding:10px 16px;max-width:950px;margin:auto}
-nav button{white-space:nowrap;border:1px solid var(--line);background:white;border-radius:20px;padding:10px 15px;color:var(--ink)}
+nav button{white-space:nowrap;border:1px solid var(--line);background:var(--card);border-radius:20px;padding:10px 15px;color:var(--ink)}
 nav button.active{background:var(--accent);color:white;border-color:var(--accent)}
 main{max-width:950px;margin:auto;padding:8px 16px 50px}
 section{display:none} section.active{display:block}
 .card{background:var(--card);border:1px solid var(--line);border-radius:15px;padding:18px;margin-bottom:13px}
 h2{font-size:18px;margin:0 0 14px} h3{font-size:14px;margin:0 0 10px}
 p{line-height:1.6}
-input,textarea,select{width:100%;padding:12px;border:1px solid var(--line);border-radius:9px;background:#fff;font:inherit;margin:5px 0 11px;color:var(--ink)}
+input,textarea,select{width:100%;padding:12px;border:1px solid var(--line);border-radius:9px;background:var(--card);font:inherit;margin:5px 0 11px;color:var(--ink)}
 textarea{min-height:130px;resize:vertical} button{cursor:pointer;font:inherit}
 .action{background:var(--accent);color:white;border:0;border-radius:9px;padding:11px 15px}
-.secondary{background:#f1f0eb;color:var(--ink);border:1px solid var(--line);border-radius:9px;padding:10px 13px}
+.secondary{background:var(--soft);color:var(--ink);border:1px solid var(--line);border-radius:9px;padding:10px 13px}
 .danger{color:var(--red);background:#fff4f2;border:1px solid #f0d8d4;border-radius:8px;padding:8px 11px}
 .row{display:flex;gap:9px;align-items:center;flex-wrap:wrap}.row>*{flex:1;min-width:0}
 .stat{font-size:26px;font-weight:650;margin-top:5px}.item{border-top:1px solid var(--line);padding:12px 0}.item:first-child{border-top:0}
@@ -33,14 +40,19 @@ label{font-size:13px;color:var(--muted)}.timer{font-size:34px;font-weight:650;te
 .calendar-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px}.calendar-head strong{font-size:18px}
 .calendar{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
 .cal-week,.cal-day{text-align:center;min-width:0}.cal-week{font-size:12px;color:var(--muted);padding:7px 0}
-.cal-day{background:#faf9f6;border:1px solid var(--line);border-radius:8px;min-height:92px;padding:6px 3px;cursor:pointer;text-align:left}
-.cal-day.empty{background:transparent;border:0;cursor:default}.cal-day.selected{border:2px solid var(--accent);padding:5px 2px}.cal-day.today{background:#f0f3ed}
-.cal-num{font-size:12px;font-weight:700;text-align:center;margin-bottom:5px}.cal-info{font-size:10px;line-height:1.45;overflow-wrap:anywhere;color:#555}.cal-net{font-size:10px;font-weight:700;margin-top:3px;overflow-wrap:anywhere}
+.cal-day{background:var(--day);border:1px solid var(--line);border-radius:8px;min-height:92px;padding:6px 3px;cursor:pointer;text-align:left}
+.cal-day.empty{background:transparent;border:0;cursor:default}.cal-day.selected{border:2px solid var(--accent);padding:5px 2px}.cal-day.today{background:var(--today)}
+.cal-num{font-size:12px;font-weight:700;text-align:center;margin-bottom:5px}.cal-info{font-size:10px;line-height:1.45;overflow-wrap:anywhere;color:var(--cal-ink)}.cal-net{font-size:10px;font-weight:700;margin-top:3px;overflow-wrap:anywhere}
 .positive{color:#39734a}.negative{color:#a34c42}
 .money-amount{font-weight:700}.pill{display:inline-block;padding:3px 7px;border-radius:20px;background:#f1f0eb;font-size:11px;color:var(--muted)}
 .isbn-entry{display:flex;gap:8px;align-items:center}.isbn-entry input{flex:1;min-width:0}.scan-button{flex:0 0 auto;white-space:nowrap;display:flex;gap:6px;align-items:center}
 .scanner-modal{position:fixed;inset:0;background:rgba(0,0,0,.78);z-index:9999;display:flex;align-items:center;justify-content:center;padding:18px}
-.scanner-modal[hidden]{display:none}.scanner-panel{background:white;border-radius:16px;padding:18px;width:min(100%,480px);max-height:90vh;overflow:auto}
+.theme-options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin-top:12px}.theme-option{border:2px solid var(--line);border-radius:12px;padding:12px 8px;background:var(--card);color:var(--ink);text-align:center}.theme-option.active{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}.theme-swatch{height:34px;border-radius:7px;margin-bottom:8px;border:1px solid rgba(128,128,128,.25)}.theme-option[data-theme-choice="classic"] .theme-swatch{background:linear-gradient(90deg,#f6f4ef 50%,#687b69 50%)}.theme-option[data-theme-choice="black"] .theme-swatch{background:linear-gradient(90deg,#121212 50%,#858585 50%)}.theme-option[data-theme-choice="pink"] .theme-swatch{background:linear-gradient(90deg,#fff0f5 50%,#d96b9a 50%)}
+.theme-option[data-theme-choice="yellow"] .theme-swatch{background:linear-gradient(90deg,#fff9e8 50%,#c99b25 50%)}
+.theme-option[data-theme-choice="blue"] .theme-swatch{background:linear-gradient(90deg,#edf5ff 50%,#4d83c6 50%)}
+.theme-option[data-theme-choice="purple"] .theme-swatch{background:linear-gradient(90deg,#f4f0ff 50%,#8969c7 50%)}
+.theme-option[data-theme-choice="gray"] .theme-swatch{background:linear-gradient(90deg,#f0f1f3 50%,#737d8b 50%)}
+.theme-option[data-theme-choice="brown"] .theme-swatch{background:linear-gradient(90deg,#f4eee8 50%,#98704f 50%)}.scanner-modal[hidden]{display:none}.scanner-panel{background:white;border-radius:16px;padding:18px;width:min(100%,480px);max-height:90vh;overflow:auto}
 .scanner-panel h2{margin-bottom:8px}.scanner-panel #reader{width:100%;margin:12px auto;overflow:hidden;border-radius:10px}
 .scanner-panel #reader video{object-fit:cover}.scanner-actions{display:flex;justify-content:flex-end;margin-top:12px}
 .lookup-status{font-size:12px;color:var(--muted);margin:-3px 0 12px;line-height:1.5}
@@ -50,11 +62,11 @@ label{font-size:13px;color:var(--muted)}.timer{font-size:34px;font-weight:650;te
 <body>
 <header><h1>My Life Record</h1><div class="sub">나의 생활과 공부를 기록하는 공간</div></header>
 <nav>
-<button class="active" data-tab="home">오늘</button><button data-tab="study">공부</button><button data-tab="exercise">운동</button><button data-tab="reading">독서</button><button data-tab="diary">일기</button><button data-tab="calendar">캘린더</button><button data-tab="dday">디데이</button><button data-tab="money">돈관리</button><button data-tab="records">기록 보기</button><button data-tab="settings">설정·백업</button>
+<button class="active" data-tab="home">오늘</button><button data-tab="study">공부</button><button data-tab="exercise">운동</button><button data-tab="reading">독서</button><button data-tab="diary">일기</button><button data-tab="calendar">캘린더</button><button data-tab="dday">디데이</button><button data-tab="money">돈관리</button><button data-tab="records">기록 보기</button><button data-tab="settings">설정</button>
 </nav>
 <main>
 <section id="home" class="active">
-<div class="card"><label>오늘 날짜</label><div class="stat" id="todayDate"></div><div class="dday" id="homeDday">등록된 시험 일정이 없어.</div><p class="muted">기록을 남기지 못한 날이 있어도 괜찮아. 언제든 다시 시작하면 돼.</p></div>
+<div class="card"><label>오늘 날짜</label><div class="stat" id="todayDate"></div><div class="dday" id="homeDday">등록된 일정이 없습니다.</div><p class="muted">기록을 남기지 못한 날이 있어도 괜찮아. 언제든 다시 시작하면 돼.</p></div>
 <div class="card"><h2>기상 시간</h2><div class="wake-time" id="wakeDisplay">아직 기록하지 않았어</div><button class="action" id="wakeButton">기상 기록하기</button><p class="small">버튼을 누른 순간의 시간이 오늘의 기상시간으로 저장돼.</p></div>
 <div class="stats"><div class="card"><label>오늘 공부</label><div class="stat" id="homeStudy">0분</div></div><div class="card"><label>오늘 운동</label><div class="stat" id="homeExercise">0분</div></div><div class="card"><label>오늘 독서</label><div class="stat" id="homeReading">0분</div></div></div>
 <div class="card"><h2>오늘의 기록</h2><div id="homeDiary" class="muted">아직 작성한 일기가 없어.</div></div>
@@ -86,7 +98,19 @@ label{font-size:13px;color:var(--muted)}.timer{font-size:34px;font-weight:650;te
 <section id="dday"><div class="card"><h2>시험 일정 추가</h2><label>시험 이름</label><input id="ddayName" placeholder="예: 세무사 1차 시험"><label>시험 날짜</label><input type="date" id="ddayDate"><label>메모 (선택)</label><input id="ddayMemo" placeholder="시험 관련 메모"><button class="action" id="addDday">일정 추가</button></div><div class="card"><h3>등록된 일정</h3><div id="ddayList"></div><p class="small">오늘에 가장 가까운 시험 일정이 오늘 탭에 표시돼.</p></div></section>
 <section id="money"><div class="card"><h2>수입·지출 기록</h2><label>날짜</label><input type="date" id="moneyDate"><label>구분</label><select id="moneyType"><option value="income">수입</option><option value="expense">지출</option></select><label>금액 (원)</label><input type="number" id="moneyAmount" min="1" step="1" placeholder="예: 15000"><label>내용</label><input id="moneyMemo" placeholder="예: 아르바이트 급여, 식비"><button class="action" id="addMoney">내역 저장</button></div><div class="card"><h3>조회 날짜별 합계</h3><label>날짜 선택</label><input type="date" id="moneyFilterDate"><div id="moneySummary"></div></div><div class="card"><h3>최근 수입·지출 내역</h3><div id="moneyList"></div></div></section>
 <section id="records"><div class="card"><h2>날짜별 기록</h2><label>조회할 날짜</label><input type="date" id="filterDate"><div id="dateRecords"></div></div><div class="card"><h3>월간 누적기록</h3><div id="monthlyStats"></div></div><div class="card"><h3>연간 누적기록</h3><div id="yearlyStats"></div></div></section>
-<section id="settings"><div class="card"><h2>데이터 백업</h2><p class="muted">기록은 현재 사용 중인 브라우저에 저장돼. 기기를 바꾸거나 브라우저 데이터를 지우기 전에 백업해 줘.</p><button class="action" id="exportData">JSON 백업 다운로드</button><hr style="border:0;border-top:1px solid var(--line);margin:18px 0"><label>백업 파일 복원</label><input type="file" id="importFile" accept=".json,application/json"><button class="secondary" id="importData">백업 복원하기</button></div><div class="card"><h3>기록에 대하여</h3><p class="muted">이 앱은 나를 감시하기 위한 도구가 아니야. 기록을 빠뜨린 날에도 아무런 불이익은 없어. 나의 시간을 천천히 돌아보는 공간이야.</p></div></section>
+<section id="settings">
+<div class="card"><h2>화면 테마</h2><p class="muted">앱 전체의 배경색과 버튼 색상을 선택할 수 있어. 선택한 테마는 이 기기에 저장돼.</p>
+<div class="theme-options">
+<button type="button" class="theme-option" data-theme-choice="classic"><div class="theme-swatch"></div><b>기본</b><div class="small">현재 테마</div></button>
+<button type="button" class="theme-option" data-theme-choice="black"><div class="theme-swatch"></div><b>블랙</b><div class="small">어두운 조합</div></button>
+<button type="button" class="theme-option" data-theme-choice="pink"><div class="theme-swatch"></div><b>핑크</b><div class="small">분홍 조합</div></button>
+<button type="button" class="theme-option" data-theme-choice="yellow"><div class="theme-swatch"></div><b>노랑</b><div class="small">따뜻한 조합</div></button>
+<button type="button" class="theme-option" data-theme-choice="blue"><div class="theme-swatch"></div><b>파랑</b><div class="small">시원한 조합</div></button>
+<button type="button" class="theme-option" data-theme-choice="purple"><div class="theme-swatch"></div><b>보라</b><div class="small">차분한 조합</div></button>
+<button type="button" class="theme-option" data-theme-choice="gray"><div class="theme-swatch"></div><b>회색</b><div class="small">모던한 조합</div></button>
+<button type="button" class="theme-option" data-theme-choice="brown"><div class="theme-swatch"></div><b>브라운</b><div class="small">차분한 우드 조합</div></button>
+</div></div>
+<div class="card"><h2>데이터 백업</h2><p class="muted">기록은 현재 사용 중인 브라우저에 저장돼. 기기를 바꾸거나 브라우저 데이터를 지우기 전에 백업해 줘.</p><button class="action" id="exportData">JSON 백업 다운로드</button><hr style="border:0;border-top:1px solid var(--line);margin:18px 0"><label>백업 파일 복원</label><input type="file" id="importFile" accept=".json,application/json"><button class="secondary" id="importData">백업 복원하기</button></div><div class="card"><h3>기록에 대하여</h3><p class="muted">이 앱은 나를 감시하기 위한 도구가 아니야. 기록을 빠뜨린 날에도 아무런 불이익은 없어. 나의 시간을 천천히 돌아보는 공간이야.</p></div></section>
 </main>
 
 <div class="scanner-modal" id="scannerModal" hidden>
@@ -110,6 +134,7 @@ for(const k of ["study","exercise","books","reading","diaries"])db[k]=Array.isAr
 db.subjects=Array.isArray(db.subjects)?db.subjects:[];
 if(!db.subjectDefaultsRemovedV2){db.subjects=db.subjects.filter(s=>!oldDefaults.includes(s));db.subjectDefaultsRemovedV2=true;}
 db.wakeLogs=db.wakeLogs&&typeof db.wakeLogs==="object"?db.wakeLogs:{};
+db.settings=db.settings&&typeof db.settings==="object"?db.settings:{};
 db.ddays=Array.isArray(db.ddays)?db.ddays:[];
 db.money=Array.isArray(db.money)?db.money:[];
 for(const key of ["study","exercise","reading","diaries","money"])db[key].forEach((x,i)=>{if(!x.id)x.id=key+"_"+Date.now()+"_"+i+"_"+Math.random().toString(16).slice(2);});
@@ -119,6 +144,8 @@ let selectedCalendarDate=new Date().toLocaleDateString("sv-SE");
 const $=id=>document.getElementById(id);
 const today=()=>new Date().toLocaleDateString("sv-SE");
 const save=()=>{localStorage.setItem(KEY,JSON.stringify(db));render()};
+function applyTheme(){const themes={classic:"#f6f4ef",black:"#121212",pink:"#fff0f5",yellow:"#fff9e8",blue:"#edf5ff",purple:"#f4f0ff",gray:"#f0f1f3",brown:"#f4eee8"};const theme=Object.prototype.hasOwnProperty.call(themes,db.settings.theme)?db.settings.theme:"classic";document.body.dataset.theme=theme;const meta=document.querySelector('meta[name="theme-color"]');if(meta)meta.content=themes[theme];document.querySelectorAll("[data-theme-choice]").forEach(b=>{const active=b.dataset.themeChoice===theme;b.classList.toggle("active",active);b.setAttribute("aria-pressed",String(active));});}
+function setTheme(theme){if(!["classic","black","pink","yellow","blue","purple","gray","brown"].includes(theme))return;db.settings=db.settings||{};db.settings.theme=theme;localStorage.setItem(KEY,JSON.stringify(db));applyTheme();}
 const safe=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const mins=n=>Math.floor(Number(n)||0)+"분";
 const won=n=>(Number(n)||0).toLocaleString("ko-KR")+"원";
@@ -138,7 +165,7 @@ window.editRecord=(kind,id)=>{const x=db[kind].find(v=>v.id===id);if(!x)return a
  else if(kind==="money"){let type=ask("구분을 입력해 줘 (수입 또는 지출)",x.type==="income"?"수입":"지출");if(type===null)return;type=type==="수입"?"income":type==="지출"?"expense":"";if(!type)return alert("수입 또는 지출로 입력해 줘.");let amount=ask("금액 (원)",x.amount);if(amount===null)return;if(!Number.isFinite(Number(amount))||Number(amount)<=0)return alert("금액은 0보다 크게 입력해 줘.");let memo=ask("내용",x.memo);if(memo===null)return;Object.assign(x,{date:nextDate,type,amount:Number(amount),memo});}
  save();};
 function getDdayText(item){const diff=Math.round((new Date(item.date+"T00:00:00")-new Date(today()+"T00:00:00"))/86400000);return diff===0?"D-Day":diff>0?`D-${diff}`:`D+${Math.abs(diff)}`;}
-function renderDdays(){const sorted=db.ddays.slice().sort((a,b)=>a.date.localeCompare(b.date));const upcoming=sorted.find(x=>x.date>=today())||sorted[sorted.length-1];$("homeDday").textContent=upcoming?`${upcoming.name} · ${getDdayText(upcoming)}`:"등록된 시험 일정이 없어.";$("ddayList").innerHTML=sorted.map((x,i)=>`<div class="item"><div class="row"><div><b>${safe(x.name)}</b><div class="small">${dateLabel(x.date)} · ${getDdayText(x)}</div>${x.memo?`<div class="small">${safe(x.memo)}</div>`:""}</div><button class="danger" onclick="deleteDday(${i})">삭제</button></div></div>`).join("")||'<p class="muted">아직 등록된 일정이 없어.</p>';}
+function renderDdays(){const sorted=db.ddays.slice().sort((a,b)=>a.date.localeCompare(b.date));const upcoming=sorted.find(x=>x.date>=today())||sorted[sorted.length-1];$("homeDday").textContent=upcoming?`${upcoming.name} · ${getDdayText(upcoming)}`:"등록된 일정이 없습니다.";$("ddayList").innerHTML=sorted.map((x,i)=>`<div class="item"><div class="row"><div><b>${safe(x.name)}</b><div class="small">${dateLabel(x.date)} · ${getDdayText(x)}</div>${x.memo?`<div class="small">${safe(x.memo)}</div>`:""}</div><button class="danger" onclick="deleteDday(${i})">삭제</button></div></div>`).join("")||'<p class="muted">아직 등록된 일정이 없어.</p>';}
 window.deleteDday=i=>{if(confirm("이 시험 일정을 삭제할까?")){db.ddays.splice(i,1);save();}};
 function renderCalendar(){const y=calendarMonth.getFullYear(),m=calendarMonth.getMonth();$("monthTitle").textContent=`${y}년 ${m+1}월`;const first=new Date(y,m,1).getDay(),last=new Date(y,m+1,0).getDate();let html=["일","월","화","수","목","금","토"].map(x=>`<div class="cal-week">${x}</div>`).join("");for(let i=0;i<first;i++)html+='<div class="cal-day empty"></div>';for(let day=1;day<=last;day++){const d=`${y}-${String(m+1).padStart(2,"0")}-${String(day).padStart(2,"0")}`;const st=sum(db.study,d),ex=sum(db.exercise,d),rd=sum(db.reading,d),net=moneyTotals(d).net;const cls=["cal-day",d===selectedCalendarDate?"selected":"",d===today()?"today":""].join(" ");html+=`<div class="${cls}" onclick="selectCalendarDate('${d}')"><div class="cal-num">${day}</div><div class="cal-info">공부 ${st?mins(st):"-"}<br>운동 ${ex?mins(ex):"-"}<br>독서 ${rd?mins(rd):"-"}</div><div class="cal-net ${net>0?"positive":net<0?"negative":""}">${net===0?"순액 0원":(net>0?"+":"-")+won(Math.abs(net))}</div></div>`;}$("calendarGrid").innerHTML=html;renderCalendarDetail();}
 window.selectCalendarDate=d=>{selectedCalendarDate=d;renderCalendar();};
@@ -146,6 +173,7 @@ function renderCalendarDetail(){const y=String(calendarMonth.getFullYear()),m=St
 function renderMoney(){const d=$("moneyFilterDate").value||today(),t=moneyTotals(d);$("moneySummary").innerHTML=`<div class="item">수입 <b class="positive">${won(t.income)}</b></div><div class="item">지출 <b class="negative">${won(t.expense)}</b></div><div class="item">순액 <b class="${t.net>0?"positive":t.net<0?"negative":""}">${t.net>0?"+":""}${won(t.net)}</b></div>`;const arr=db.money.slice().sort((a,b)=>(b.date||"").localeCompare(a.date||""));$("moneyList").innerHTML=arr.map(x=>`<div class="item"><div class="row"><div><span class="pill">${x.type==="income"?"수입":"지출"}</span> <b class="money-amount ${x.type==="income"?"positive":"negative"}">${x.type==="income"?"+":"−"}${won(x.amount)}</b><div class="small">${safe(x.date)} · ${safe(x.memo||"내용 없음")}</div></div><div style="display:flex;gap:6px;flex:0 0 auto"><button class="secondary" onclick="editRecord('money','${x.id}')">수정</button><button class="danger" onclick="deleteRecord('money','${x.id}')">삭제</button></div></div></div>`).join("")||'<p class="muted">아직 수입·지출 기록이 없어.</p>';}
 function render(){const d=today();const fd=$("filterDate").value||d;$("todayDate").textContent=d;$("homeStudy").textContent=mins(sum(db.study,d));$("homeExercise").textContent=mins(sum(db.exercise,d));$("homeReading").textContent=mins(sum(db.reading,d));const wake=db.wakeLogs[d];$("wakeDisplay").textContent=wake||"아직 기록하지 않았어";$("wakeButton").textContent=wake?"기상시간 다시 기록하기":"기상 기록하기";const diary=db.diaries.find(x=>x.date===d);$("homeDiary").textContent=diary?(diary.title||diary.body):"오늘의 일기를 아직 쓰지 않았어.";refreshSubjects();showList("studyList",db.study,"study",x=>x.subject+" · "+mins(x.minutes));showList("exerciseList",db.exercise,"exercise",x=>x.type+" · "+mins(x.minutes));showList("readingList",db.reading,"reading",x=>(x.book||"독서")+" · "+mins(x.minutes)+" · "+(x.pages||0)+"페이지");showList("diaryList",db.diaries,"diaries",x=>x.mood);$("bookList").innerHTML=db.books.map((b,i)=>`<div class="item"><b>${safe(b.title)}</b><div class="small">${safe(b.author)} · ${safe(b.status)} · ${safe(b.isbn)}</div>${b.publisher||b.price||b.category?`<div class="small">${safe(b.publisher||"출판사 미상")} · ${b.price?won(b.price):"가격 미상"} · ${safe(b.category||"분류 미상")}</div>`:""}<button class="danger" onclick="removeBook(${i})">삭제</button></div>`).join("")||'<p class="muted">등록된 책이 없어.</p>';$("readingBook").innerHTML=db.books.map(b=>`<option>${safe(b.title)}</option>`).join("");const year=fd.slice(0,4),month=fd.slice(0,7);const byPeriod=prefix=>({study:sum(db.study.filter(x=>(x.date||"").startsWith(prefix))),exercise:sum(db.exercise.filter(x=>(x.date||"").startsWith(prefix))),reading:sum(db.reading.filter(x=>(x.date||"").startsWith(prefix))),income:db.money.filter(x=>(x.date||"").startsWith(prefix)&&x.type==="income").reduce((a,x)=>a+Number(x.amount||0),0),expense:db.money.filter(x=>(x.date||"").startsWith(prefix)&&x.type==="expense").reduce((a,x)=>a+Number(x.amount||0),0)});const ms=byPeriod(month),ys=byPeriod(year);$("monthlyStats").innerHTML=`<b>${year}년 ${Number(month.slice(5,7))}월</b><br>공부 ${mins(ms.study)} · 운동 ${mins(ms.exercise)} · 독서 ${mins(ms.reading)}<br>수입 ${won(ms.income)} · 지출 ${won(ms.expense)} · 순액 ${won(ms.income-ms.expense)}`;$("yearlyStats").innerHTML=`<b>${year}년</b><br>공부 ${mins(ys.study)} · 운동 ${mins(ys.exercise)} · 독서 ${mins(ys.reading)}<br>수입 ${won(ys.income)} · 지출 ${won(ys.expense)} · 순액 ${won(ys.income-ys.expense)}`;const entries=[...db.study.filter(x=>x.date===fd).map(x=>`공부 · ${safe(x.subject)} · ${mins(x.minutes)}`),...db.exercise.filter(x=>x.date===fd).map(x=>`운동 · ${safe(x.type)} · ${mins(x.minutes)}`),...db.reading.filter(x=>x.date===fd).map(x=>`독서 · ${safe(x.book)} · ${mins(x.minutes)}`),...db.diaries.filter(x=>x.date===fd).map(x=>`일기 · ${safe(x.title)} · ${safe(x.body)}`),...db.money.filter(x=>x.date===fd).map(x=>`${x.type==="income"?"수입":"지출"} · ${won(x.amount)} · ${safe(x.memo)}`)];const w=db.wakeLogs[fd];if(w)entries.unshift(`기상 시간 · ${safe(w)}`);$("dateRecords").innerHTML=entries.map(x=>`<div class="item">${x}</div>`).join("")||'<p class="muted">이 날짜에는 저장된 기록이 없어.</p>';renderDdays();renderCalendar();renderMoney();}
 function add(id,obj){obj.id=obj.id||id+"_"+Date.now()+"_"+Math.random().toString(16).slice(2);db[id].push(obj);save();}
+document.querySelectorAll("[data-theme-choice]").forEach(b=>b.onclick=()=>setTheme(b.dataset.themeChoice));
 document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>{document.querySelectorAll("nav button").forEach(x=>x.classList.remove("active"));document.querySelectorAll("main section").forEach(x=>x.classList.remove("active"));b.classList.add("active");$(b.dataset.tab).classList.add("active");render();});
 $("wakeButton").onclick=()=>{const d=today(),now=new Date(),time=now.toLocaleTimeString("ko-KR",{hour:"2-digit",minute:"2-digit",hour12:false});if(db.wakeLogs[d]&&!confirm("이미 "+db.wakeLogs[d]+"에 기록되어 있어. 현재 시간 "+time+"으로 변경할까?"))return;db.wakeLogs[d]=time;save();};
 $("addSubject").onclick=()=>{const name=$("newSubject").value.trim();if(!name)return alert("과목 이름을 입력해 줘.");if(db.subjects.includes(name))return alert("이미 등록된 과목이야.");db.subjects.push(name);$("newSubject").value="";save();};
@@ -225,6 +253,7 @@ $("startTimer").onclick=()=>{if(timerStart)return;if(!$("subject").value)return 
 $("stopTimer").onclick=()=>{if(!timerStart)return alert("먼저 타이머를 시작해 줘.");const m=Math.floor((Date.now()-timerStart)/60000);clearInterval(timerInterval);timerStart=null;$("startTimer").disabled=false;$("timer").textContent="00:00:00";if(m>0)add("study",{date:today(),subject:timerSubject,minutes:m,memo:"타이머 기록"});else alert("1분 미만이라 저장하지 않았어.");};
 $("exportData").onclick=()=>{const blob=new Blob([JSON.stringify(db,null,2)],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="my-life-record-backup.json";a.click();URL.revokeObjectURL(a.href);};
 $("importData").onclick=()=>{const f=$("importFile").files[0];if(!f)return alert("백업 파일을 선택해 줘.");const r=new FileReader();r.onload=()=>{try{const x=JSON.parse(r.result);if(!Array.isArray(x.study)||!Array.isArray(x.diaries)||!Array.isArray(x.books))throw Error();for(const k of ["exercise","reading","money","ddays"])x[k]=Array.isArray(x[k])?x[k]:[];x.subjects=Array.isArray(x.subjects)?x.subjects:[];x.subjectDefaultsRemovedV2=true;x.wakeLogs=x.wakeLogs&&typeof x.wakeLogs==="object"?x.wakeLogs:{};if(confirm("현재 기록을 백업 파일 내용으로 교체할까?")){db=x;save();alert("복원 완료!");}}catch(e){alert("올바른 백업 파일이 아니야.");}};r.readAsText(f);};
+applyTheme();
 render();
 </script>
 </body>
